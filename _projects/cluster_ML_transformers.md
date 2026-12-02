@@ -25,6 +25,10 @@ The data file(s) intended to use for this workshop are available at the US Analy
 It is extremely helpful to have an account at the Chicago facility for working on this project. The facility is accessible through the [af.uchicago.edu](https://af.uchicago.edu/) webpage, either to sign up in case you don't have an account yet, or to log into an existing account. 
 > *It is highly recommended to sign up prior to the workshop, as it may take up to 24 hours to be registered.*
 
+:new: Recent news from the Chicago analysis facility indicate that there is a maintenance period starting on Monday, December 7, 2026, with an unspecified end. As basically all services used for analysis are affected, you have been invited to request a user account at SLAC as a backup.
+
+
+
 ### Code 
 
 A toolkit is available on __git-for-cluster-ML__. It contains all the code to run the HGM DNN training and testing, including a lot of plotting code. 
