@@ -1,7 +1,7 @@
 ---
 title: Jet Hadronic Energy Reconstruction with Cells and Tracks
 description: Infer the jet energy without reconstructing individual particle constituents
-img: assets/img/hybridjets/hybrid-reclustering-scheme.png
+img: assets/img/JetRecCellsTracks/frontimg_jetrec.png
 category: Jet Reconstruction
 importance: 1
 math: true
