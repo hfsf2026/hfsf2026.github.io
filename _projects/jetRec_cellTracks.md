@@ -31,7 +31,7 @@ While particle flow already exploits correlations between tracking and calorimet
 
 
 <div class="row" style="justify-content: center;">
-<img src="{{ '/assets/img/JetRecCellsTracks/ml-JetRec_CellsTracks.png' | relative_url }}" alt="JetRec CellsTracks" >
+<img src="{{ '/assets/img/JetRecCellsTracks/JetRec_CellsTracks.png' | relative_url }}" alt="JetRec CellsTracks" >
 </div>
 <div class="caption">
 Different approaches for jet reconstruction

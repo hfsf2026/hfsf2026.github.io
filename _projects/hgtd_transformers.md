@@ -42,7 +42,7 @@ Improving track-time reconstruction efficiency and reducing the misassociation r
 
 
 <div class="row" style="justify-content: center;">
-<img src="{{ '/assets/img/MVJA/MVJA_associationMatrix.png' | relative_url }}" alt="HGTD Event Display" >
+<img src="{{ '/assets/img/HGTD/hgtd_eventdisplay.png.png' | relative_url }}" alt="HGTD Event Display" >
 </div>
 
 ## Dataset

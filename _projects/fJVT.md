@@ -1,7 +1,7 @@
 ---
 title: Transformer-Based Forward Jet Vertex Tagging
 description: Using transformers to probe more correlations for better fJVT
-img: assets/img/hybridjets/hybrid-reclustering-scheme.png
+img: assets/img/fJVT/fjvt_scheme.png
 category: Pileup Mitigation
 importance: 1
 math: true
