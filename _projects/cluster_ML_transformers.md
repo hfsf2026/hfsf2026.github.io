@@ -29,7 +29,7 @@ $$
 where the response prediction $$\mathcal{R}\_{\text{clus}}^{\text{HGM}}$$ is the mode (most probable value) of $$\mathcal{P}(\mathcal{X}\_{\text{clus}};\mathcal{R}\_{\text{clus}}^{\text{EM}})$$ for a topo-cluster with the true response $$\mathcal{R}\_{\text{clus}}^{\text{EM}}$$. With this respect, $$\mathcal{R}\_{\text{clus}}^{\text{EM}} = E\_{\text{clus}}^{\text{EM}}/E\_{\text{clus}}^{\text{dep}}$$ is the _calibration target_. It is the simulated response of the cluster at electromagnetic (EM) scale, with $$E_{\text{clus}}^{\text{EM}}$$ being the signal at that scale (including pile-up) and $$E_{\text{clus}}^{\text{dep}}$$ the energy deposited by particles emerging from the hard scatter interaction and deposited into this cluster. The principal ML model for the HGM DNN is depicted in the schematics below.
 
 <div class="row" style="justify-content: center;">
-<img src="{{ '/assets/img/TransformerClusterML/ml-scheme_hgm_dnn.png' | relative_url }}" alt="ML Scheme HGM DNN" style="display: block; margin: 0 auto; max-width: 350px; height: auto;">
+<img src="{{ '/assets/img/TransformerClusterML/ml-scheme_hgm_dnn.png' | relative_url }}" alt="ML Scheme HGM DNN" >
 </div>
 <div class="caption">
 HGM DNN model schematics
