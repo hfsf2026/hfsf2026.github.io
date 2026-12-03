@@ -22,10 +22,10 @@ In the remainder of this page the DNN is referred to as __HGM DNN__, while the t
 
 ### Basics
 
-The presently used DNN employing a probabilistic loss is learned from the feature set $$\mathcal{X}\_{\text{clus}}$$ for each topo-cluster. The model learns the parameters of the Gaussian mixture 
+The presently used DNN employing a probabilistic loss is learned from the feature set $$\mathcal{X}\_{\text{clus}}$$ for each topo-cluster. The model learns the parameters of the Gaussian mixture<a name="eq_gm"></a>
 
 $$
-\mathcal{P}(\mathcal{X}_{\text{clus}};\mathcal{R}_{\text{clus}}^{\text{EM}}) = \sum_{i=1}^{3} \alpha_{i}(\mathcal{X}_{\text{clus}}) \mathcal{N}(\mu_{i}(\mathcal{X}_{\text{clus}}),\sigma_{i}(\mathcal{X}_{\text{clus}});\mathcal{R}_{\text{clus}}^{\text{EM}})\;,
+\mathcal{P}(\mathcal{X}_{\text{clus}};\mathcal{R}_{\text{clus}}^{\text{EM}}) = \sum_{i=1}^{3} \alpha_{i}(\mathcal{X}_{\text{clus}}) \mathcal{N}(\mu_{i}(\mathcal{X}_{\text{clus}}),\sigma_{i}(\mathcal{X}_{\text{clus}});\mathcal{R}_{\text{clus}}^{\text{EM}})\;\hspace{10em}\text{(1)}
 $$
 
 where the response prediction $$\mathcal{R}\_{\text{clus}}^{\text{HGM}}$$ is the mode (most probable value) of $$\mathcal{P}(\mathcal{X}\_{\text{clus}};\mathcal{R}\_{\text{clus}}^{\text{EM}})$$ for a topo-cluster with the true response $$\mathcal{R}\_{\text{clus}}^{\text{EM}}$$. With this respect, $$\mathcal{R}\_{\text{clus}}^{\text{EM}} = E\_{\text{clus}}^{\text{EM}}/E\_{\text{clus}}^{\text{dep}}$$ is the _calibration target_. It is the simulated response of the cluster at electromagnetic (EM) scale, with $$E_{\text{clus}}^{\text{EM}}$$ being the signal at that scale (including pile-up) and $$E_{\text{clus}}^{\text{dep}}$$ the energy deposited by particles emerging from the hard scatter interaction and deposited into this cluster. The parameters describing the Gaussian mixture are the weight $\alpha_{i}$ of Gaussian $i$ in the mixture, with $\sum_{i=1}^{3} \alpha_{i} = 1$, its mean $\mu_{i}$ and its width $\sigma_{i}$. The learned uncertainty \sigma\_{\text{clus}}^{\text{HGM}}$ of the prediction $\mathcal{R}\_{\text{clus}}^{\text{HGM}}$ is constructed from $\mathcal{P}$ following [this approach](https://en.wikipedia.org/wiki/Mixture_distribution).
@@ -54,7 +54,7 @@ The HGM TNN model learns the response and its uncertainty for any individual top
 
 ### Goal of this project
 
-The principal goal is to replace the HGM DNN shown in Figure [1](#hgm_dnn_schema) with the transformer model sketched in Figure [2](#hgm_tnn_schema), while maintaining the loss function and the features.   
+The principal goal is to replace the HGM DNN shown in Figure [1](#hgm_dnn_schema) with the transformer model sketched in Figure [2](#hgm_tnn_schema), using the same feature set $\mathcal{X}_{\text{clus}}$ and maintaining the functional form of the loss function given in Equation [(1)](#eq_gm).   
 
 ### Code 
 
