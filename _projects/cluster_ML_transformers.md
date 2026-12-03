@@ -34,7 +34,7 @@ where the response prediction $$\mathcal{R}\_{\text{clus}}^{\text{HGM}}$$ is the
 <img src="../assets/img/TransformerClusterML/ml-scheme_hgm_dnn.png" alt="ML Scheme HGM DNN" >
 </div>
 <div class="caption" style="width: 70%; margin: 0 auto; font-style: italic;">
-<a name="hgm_dnn_schema"><i>Figure 1</i></a> HGM DNN model schematics. The model is trained cluster by cluster, without any considerations for other topo-clusters in the training data sample.
+<a name="hgm_dnn_schema"><b>Figure 1</b></a> HGM DNN model schematics. The model is trained cluster by cluster, without any considerations for other topo-clusters in the training data sample. It therefore lacks extrapolation power when inferred on topo-clusters with feature sets not represented in the training sample.
 </div></br>
 
 The HGM TNN model is shown in the following schematics:
