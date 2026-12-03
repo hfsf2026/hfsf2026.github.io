@@ -39,7 +39,7 @@ The principal ML model for the HGM DNN is depicted in the Figure [1](#hgm_dnn_sc
 </div>
 <div class="caption" style="width: 70%; margin: 0 auto;">
 <a name="hgm_dnn_schema"><b>Figure 1</b></a> HGM DNN model schematics. The model is trained cluster by cluster, without any considerations for other topo-clusters in the training data sample. It therefore lacks extrapolation power when inferred on topo-clusters with feature sets not represented in the training sample.
-</div></br>
+</div>
 
 #### HGM TNN
 
@@ -50,10 +50,11 @@ The HGM TNN model learns the response and its uncertainty for any individual top
 </div>
 <div class="caption" style="width: 70%; margin: 0 auto; ">
 <a name="hgm_tnn_schema"><b>Figure 2:</b></a> HGM TNN model schematics. This model learns not only from the features of individual topo-clusters, but considers feature space of the whole training sample during training.  
-</div></br>
+</div>
 
+### Goal of this project
 
-The data file(s) intended to use for this workshop are available at the US Analysis Center Tier3 at the University of Chicago and, if needed, at SLAC.
+The principal goal is to replace the HGM DNN shown in Figure [1](#hgm_dnn_schema) with the transformer model sketched in Figure [2](#hgm_tnn_schema), while maintaining the loss function and the features.   
 
 ### Code 
 
@@ -62,6 +63,7 @@ A toolkit is available on __git-for-cluster-ML__. It contains all the code to ru
 ### Data
 
 The data are full MC23 simulations of LHC Run 3 _pp_ collisions with pile-up applied. The most relevant content of this data are topo-clusters with all relevant cluster moments 
+The data file(s) intended to use for this workshop are available at the US Analysis Center Tier3 at the University of Chicago and, if needed, at SLAC.
 
 ### Performance evaluations
 
