@@ -18,6 +18,16 @@ Of of the observed issues with the DNN used in the HGM topo-cluster calibration 
 
 ## Project
 
+### Basics
+
+The presently used DNN employing a probabilistic loss is learned from the feature set $\mathcal{X}_{\text{clus}}$ for each topo-cluster. The model learns the parameters of the Gaussian mixture 
+```math
+\mathcal{P}(\mathcal{X}_{\text{clus}};\mathcal{R}_{\text{clus}}^{\text{EM}}) = \sum_{i=1}^{3} \alpha_{i}(\mathcal{X}_{\text{clus}}) \mathcal{N}(\mu_{i}(\mathcal{X}_{\text{clus}}),\sigma_{i}(\mathcal{X}_{\text{clus}});\mathcal{R}_{\text{clus}}^{\text{EM}})\;,
+```
+where the response prediction $\mathcal{R}\_{\text{clus}}^{\text{HGM}}$ is the mode (most probable value) of $\mathcal{P}(\mathcal{X}\_{\text{clus}};\mathcal{R}\_{\text{clus}}^{\text{EM}})$ for a topo-cluster with the true response $\mathcal{R}\_{\text{clus}}^{\text{EM}}$. With this respect, $\mathcal{R}\_{\text{clus}}^{\text{EM}} = E\_{\text{clus}}^{\text{EM}}/E\_{\text{clus}}^{\text{dep}}$ is the _calibration target_. It is the simulated response of the cluster at electromagnetic (EM) scale, with $E_{\text{clus}}^{\text{EM}}$ being the signal at that scale (including pile-up) and $E_{\text{clus}}^{\text{dep}}$ the energy deposited by particles emerging from the hard scatter interaction and deposited into this cluster. The principal ML model for the HGM DNN is depicted in the schematics below.
+![HGM DNN model schematics](assets/img/TransformerClusterML/ml-scheme_hgm_dnn.png)
+
+
 The data file(s) intended to use for this workshop are available at the US Analysis Center Tier3 at the University of Chicago.
 
 ### Prerequisites
