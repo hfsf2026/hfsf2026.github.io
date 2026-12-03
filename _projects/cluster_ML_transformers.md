@@ -40,12 +40,12 @@ HGM DNN model schematics
 
 The data file(s) intended to use for this workshop are available at the US Analysis Center Tier3 at the University of Chicago.
 
-### Prerequisites
+<!-- ### Prerequisites
 
 It is extremely helpful to have an account at the Chicago facility for working on this project. The facility is accessible through the [af.uchicago.edu](https://af.uchicago.edu/) webpage, either to sign up in case you don't have an account yet, or to log into an existing account. 
 > *It is highly recommended to sign up prior to the workshop, as it may take up to 24 hours to be registered.*
 
-:new: Recent news from the Chicago analysis facility indicate that there is a maintenance period starting on Monday, December 7, 2026, with an unspecified end. As basically all services used for analysis are affected, you have been invited to request a user account at SLAC as a backup.
+:new: Recent news from the Chicago analysis facility indicate that there is a maintenance period starting on Monday, December 7, 2026, with an unspecified end. As basically all services used for analysis are affected, you have been invited to request a user account at SLAC as a backup. -->
 
 
 
