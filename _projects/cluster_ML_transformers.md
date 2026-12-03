@@ -1,7 +1,7 @@
 ---
 title: Topo-cluster calibration with a transformer network
 description: Calibrating topological cell signal clusters in the ATLAS calorimeter with a transformer network
-img:
+img: assets/img/TransformerClusterML/cluster_img.jpg
 contact: Peter Loch (topo-cluster calibration), Jad Sardain (technical support)
 category: Constituent Calibration
 importance: 1
@@ -21,11 +21,19 @@ Of of the observed issues with the DNN used in the HGM topo-cluster calibration 
 ### Basics
 
 The presently used DNN employing a probabilistic loss is learned from the feature set $\mathcal{X}_{\text{clus}}$ for each topo-cluster. The model learns the parameters of the Gaussian mixture 
-```math
+$$
 \mathcal{P}(\mathcal{X}_{\text{clus}};\mathcal{R}_{\text{clus}}^{\text{EM}}) = \sum_{i=1}^{3} \alpha_{i}(\mathcal{X}_{\text{clus}}) \mathcal{N}(\mu_{i}(\mathcal{X}_{\text{clus}}),\sigma_{i}(\mathcal{X}_{\text{clus}});\mathcal{R}_{\text{clus}}^{\text{EM}})\;,
-```
+$$
 where the response prediction $\mathcal{R}\_{\text{clus}}^{\text{HGM}}$ is the mode (most probable value) of $\mathcal{P}(\mathcal{X}\_{\text{clus}};\mathcal{R}\_{\text{clus}}^{\text{EM}})$ for a topo-cluster with the true response $\mathcal{R}\_{\text{clus}}^{\text{EM}}$. With this respect, $\mathcal{R}\_{\text{clus}}^{\text{EM}} = E\_{\text{clus}}^{\text{EM}}/E\_{\text{clus}}^{\text{dep}}$ is the _calibration target_. It is the simulated response of the cluster at electromagnetic (EM) scale, with $E_{\text{clus}}^{\text{EM}}$ being the signal at that scale (including pile-up) and $E_{\text{clus}}^{\text{dep}}$ the energy deposited by particles emerging from the hard scatter interaction and deposited into this cluster. The principal ML model for the HGM DNN is depicted in the schematics below.
-![HGM DNN model schematics](assets/img/TransformerClusterML/ml-scheme_hgm_dnn.png)
+
+<div class="row" style="justify-content: center;">
+<img src="{{ '/assets/img/TransformerClusterML/ml-scheme_hgm_dnn.png' | relative_url }}" alt="ML Scheme HGM DNN" style="display: block; margin: 0 auto; max-width: 350px; height: auto;">
+</div>
+<div class="caption">
+HGM DNN model schematics
+</div>
+
+<!-- ![HGM DNN model schematics](assets/img/TransformerClusterML/ml-scheme_hgm_dnn.png) -->
 
 
 The data file(s) intended to use for this workshop are available at the US Analysis Center Tier3 at the University of Chicago.
@@ -50,13 +58,13 @@ The data are full MC23 simulations of LHC Run 3 _pp_ collisions with pile-up app
 ### Performance evaluations
 
 The performance of the learned calibration function can be tested using two metrics, the _prediction power_ measured by $\Delta\_{\mathcal{R}}$, with 
-```math
+$$
 \Delta_{\mathcal{R}} = \frac{\mathcal{R}_{\text{clus}}^{\text{ML}}}{\mathcal{R}_{\text{clus}}^{\text{EM}}} - 1
-```
+$$
 and the (deviation from) _signal linearity_ $\Delta\_{E}$ measured by
-```math
+$$
 \Delta_{E} = \frac{E_{\text{clus}}^{\text{ML}}}{E_{\text{clus}}^{\text{dep}}} - 1\;.
-```
+$$
 Here $\mathcal{R}\_{\text{clus}}^{\text{ML}}$ is the response learned for a given topo-cluster from its feature set, and $\mathcal{R}\_{\text{clus}}^{\text{EM}} = E\_{\text{clus}}^{\text{EM}}/E\_{\text{clus}}^{\text{dep}}$ is the _calibration target_, that is the simulated response of the cluster at electromagnetic (EM) scale, with $E_{\text{clus}}^{\text{EM}}$ being the signal at that scale (including pile-up) and $E_{\text{clus}}^{\text{dep}}$ the energy deposited by particles emerging from the hard scatter interaction and deposited into this cluster. 
 
 
