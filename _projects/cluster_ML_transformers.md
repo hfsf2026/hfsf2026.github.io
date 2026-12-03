@@ -14,40 +14,40 @@ The application of machine-learning-based local calibrations for clusters of top
 
 Most of the performance improvements in terms of accuracy (signal linearity) and precision (signal resolution) achieved with the ML-based calibrations arise from the use of more inputs (features), including measures for the pile-up activity in the collision event, and the smooth multi-dimensional calibration function learned for each cluster from those. The calibration models used so far implement deep neural networks (DNN) either with a leaky Gaussian loss function \[[ATL-PHYS-PUB-2023-019](https://cds.cern.ch/record/2866591/files/ATL-PHYS-PUB-2023-019.pdf)\] or, better performing and with the additional benefit of predicting an uncertainty for the learned calibration function, with a probabilistic loss function implementing a Gaussian mixture PDF in a Bayesian neural network (BNN) \[[SciPost Phys. 19, 155(2025)](https://scipost.org/SciPostPhys.19.6.155)\] with weight functions connecting nodes. This latter approach requires complex inference software. A more straight forward inference is possible with the recently studied DNN with scalar weights employing a <u>H</u>eteroscedastic <u>G</u>aussian <u>M</u>ixture (HGM) loss function that also learns the calibration and the associated uncertainties (a paper is in preparation, for now see [summary by Isabel Sainz (Heidelberg)](https://indico.cern.ch/event/1686481/contributions/7094802/attachments/3275541/5852243/MLCluster_meeting_15.05.26.pdf)).   
 
-Of of the observed issues with the DNN used in the HGM topo-cluster calibration is the lack of extrapolation for clusters that have a feature set that have not been part of the training sample. Here transformer networks seem to be a promising alternative which can provide meaningful calibration functions even for topo-clusters with feature sets outside of the space covered in the network training. We suggest to look into implementing such a network as a replacement of the DNN but possibly using the same or a similar HGM loss function. 
+Of the observed issues with the DNN used in the HGM topo-cluster calibration is the lack of extrapolation for topo-clusters that have a feature set that have not been part of the training sample. Here transformer networks seem to be a promising alternative which can provide meaningful calibration functions even for topo-clusters with feature sets outside of the space covered in the network training. We suggest to look into implementing such a network as a replacement of the DNN but possibly using the same or a similar HGM loss function. 
+
+In the remainder of this page the DNN is referred to as __HGM DNN__, while the transformer-based model is __HGM TNN__. 
 
 ## Project
 
 ### Basics
 
-The presently used DNN employing a probabilistic loss is learned from the feature set $$\mathcal{X}_{\text{clus}}$$ for each topo-cluster. The model learns the parameters of the Gaussian mixture 
+The presently used DNN employing a probabilistic loss is learned from the feature set $$\mathcal{X}\_{\text{clus}}$$ for each topo-cluster. The model learns the parameters of the Gaussian mixture 
 
 $$
 \mathcal{P}(\mathcal{X}_{\text{clus}};\mathcal{R}_{\text{clus}}^{\text{EM}}) = \sum_{i=1}^{3} \alpha_{i}(\mathcal{X}_{\text{clus}}) \mathcal{N}(\mu_{i}(\mathcal{X}_{\text{clus}}),\sigma_{i}(\mathcal{X}_{\text{clus}});\mathcal{R}_{\text{clus}}^{\text{EM}})\;,
 $$
 
-where the response prediction $$\mathcal{R}\_{\text{clus}}^{\text{HGM}}$$ is the mode (most probable value) of $$\mathcal{P}(\mathcal{X}\_{\text{clus}};\mathcal{R}\_{\text{clus}}^{\text{EM}})$$ for a topo-cluster with the true response $$\mathcal{R}\_{\text{clus}}^{\text{EM}}$$. With this respect, $$\mathcal{R}\_{\text{clus}}^{\text{EM}} = E\_{\text{clus}}^{\text{EM}}/E\_{\text{clus}}^{\text{dep}}$$ is the _calibration target_. It is the simulated response of the cluster at electromagnetic (EM) scale, with $$E_{\text{clus}}^{\text{EM}}$$ being the signal at that scale (including pile-up) and $$E_{\text{clus}}^{\text{dep}}$$ the energy deposited by particles emerging from the hard scatter interaction and deposited into this cluster. The principal ML model for the HGM DNN is depicted in the schematics below.
+where the response prediction $$\mathcal{R}\_{\text{clus}}^{\text{HGM}}$$ is the mode (most probable value) of $$\mathcal{P}(\mathcal{X}\_{\text{clus}};\mathcal{R}\_{\text{clus}}^{\text{EM}})$$ for a topo-cluster with the true response $$\mathcal{R}\_{\text{clus}}^{\text{EM}}$$. With this respect, $$\mathcal{R}\_{\text{clus}}^{\text{EM}} = E\_{\text{clus}}^{\text{EM}}/E\_{\text{clus}}^{\text{dep}}$$ is the _calibration target_. It is the simulated response of the cluster at electromagnetic (EM) scale, with $$E_{\text{clus}}^{\text{EM}}$$ being the signal at that scale (including pile-up) and $$E_{\text{clus}}^{\text{dep}}$$ the energy deposited by particles emerging from the hard scatter interaction and deposited into this cluster. The principal ML model for the HGM DNN is depicted in the Figure [1](#hgm_dnn_schema).
 
 <div class="row" style="justify-content: center;">
-<img src="{{ '/assets/img/TransformerClusterML/ml-scheme_hgm_dnn.png' | relative_url }}" alt="ML Scheme HGM DNN" >
+<img src="../assets/img/TransformerClusterML/ml-scheme_hgm_dnn.png" alt="ML Scheme HGM DNN" >
 </div>
-<div class="caption">
-HGM DNN model schematics
+<div class="caption" style="width: 70%; margin: 0 auto; font-style: italic;">
+<a name="hgm_dnn_schema"><i>Figure 1</i></a> HGM DNN model schematics. The model is trained cluster by cluster, without any considerations for other topo-clusters in the training data sample.
+</div></br>
+
+The HGM TNN model is shown in the following schematics:
+
+<div class="row" style = "justify-content: center;">
+<img src="../assets/img/TransformerClusterML/ml-scheme_hgm_transformer.png" alt="ML Scheme HGM TNN">
 </div>
-
-<!-- ![HGM DNN model schematics](assets/img/TransformerClusterML/ml-scheme_hgm_dnn.png) -->
-
-
-The data file(s) intended to use for this workshop are available at the US Analysis Center Tier3 at the University of Chicago.
-
-<!-- ### Prerequisites
-
-It is extremely helpful to have an account at the Chicago facility for working on this project. The facility is accessible through the [af.uchicago.edu](https://af.uchicago.edu/) webpage, either to sign up in case you don't have an account yet, or to log into an existing account. 
-> *It is highly recommended to sign up prior to the workshop, as it may take up to 24 hours to be registered.*
-
-:new: Recent news from the Chicago analysis facility indicate that there is a maintenance period starting on Monday, December 7, 2026, with an unspecified end. As basically all services used for analysis are affected, you have been invited to request a user account at SLAC as a backup. -->
+<div class="caption" style="width: 70%; margin: 0 auto; ">
+HGM TNN model schematics. The model 
+</div></br>
 
 
+The data file(s) intended to use for this workshop are available at the US Analysis Center Tier3 at the University of Chicago and, if needed, at SLAC.
 
 ### Code 
 
