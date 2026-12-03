@@ -28,22 +28,28 @@ $$
 \mathcal{P}(\mathcal{X}_{\text{clus}};\mathcal{R}_{\text{clus}}^{\text{EM}}) = \sum_{i=1}^{3} \alpha_{i}(\mathcal{X}_{\text{clus}}) \mathcal{N}(\mu_{i}(\mathcal{X}_{\text{clus}}),\sigma_{i}(\mathcal{X}_{\text{clus}});\mathcal{R}_{\text{clus}}^{\text{EM}})\;,
 $$
 
-where the response prediction $$\mathcal{R}\_{\text{clus}}^{\text{HGM}}$$ is the mode (most probable value) of $$\mathcal{P}(\mathcal{X}\_{\text{clus}};\mathcal{R}\_{\text{clus}}^{\text{EM}})$$ for a topo-cluster with the true response $$\mathcal{R}\_{\text{clus}}^{\text{EM}}$$. With this respect, $$\mathcal{R}\_{\text{clus}}^{\text{EM}} = E\_{\text{clus}}^{\text{EM}}/E\_{\text{clus}}^{\text{dep}}$$ is the _calibration target_. It is the simulated response of the cluster at electromagnetic (EM) scale, with $$E_{\text{clus}}^{\text{EM}}$$ being the signal at that scale (including pile-up) and $$E_{\text{clus}}^{\text{dep}}$$ the energy deposited by particles emerging from the hard scatter interaction and deposited into this cluster. The principal ML model for the HGM DNN is depicted in the Figure [1](#hgm_dnn_schema).
+where the response prediction $$\mathcal{R}\_{\text{clus}}^{\text{HGM}}$$ is the mode (most probable value) of $$\mathcal{P}(\mathcal{X}\_{\text{clus}};\mathcal{R}\_{\text{clus}}^{\text{EM}})$$ for a topo-cluster with the true response $$\mathcal{R}\_{\text{clus}}^{\text{EM}}$$. With this respect, $$\mathcal{R}\_{\text{clus}}^{\text{EM}} = E\_{\text{clus}}^{\text{EM}}/E\_{\text{clus}}^{\text{dep}}$$ is the _calibration target_. It is the simulated response of the cluster at electromagnetic (EM) scale, with $$E_{\text{clus}}^{\text{EM}}$$ being the signal at that scale (including pile-up) and $$E_{\text{clus}}^{\text{dep}}$$ the energy deposited by particles emerging from the hard scatter interaction and deposited into this cluster. The parameters describing the Gaussian mixture are the weight $\alpha_{i}$ of Gaussian $i$ in the mixture, with $\sum_{i=1}^{3} \alpha_{i} = 1$, its mean $\mu_{i}$ and its width $\sigma_{i}$. The learned uncertainty \sigma\_{\text{clus}}^{\text{HGM}}$ of the prediction $\mathcal{R}\_{\text{clus}}^{\text{HGM}}$ is constructed from $\mathcal{P}$ following [this approach](https://en.wikipedia.org/wiki/Mixture_distribution).
+
+#### HGM DNN
+
+The principal ML model for the HGM DNN is depicted in the Figure [1](#hgm_dnn_schema). 
 
 <div class="row" style="justify-content: center;">
 <img src="../assets/img/TransformerClusterML/ml-scheme_hgm_dnn.png" alt="ML Scheme HGM DNN" >
 </div>
-<div class="caption" style="width: 70%; margin: 0 auto; font-style: italic;">
+<div class="caption" style="width: 70%; margin: 0 auto;">
 <a name="hgm_dnn_schema"><b>Figure 1</b></a> HGM DNN model schematics. The model is trained cluster by cluster, without any considerations for other topo-clusters in the training data sample. It therefore lacks extrapolation power when inferred on topo-clusters with feature sets not represented in the training sample.
 </div></br>
 
-The HGM TNN model is shown in the following schematics:
+#### HGM TNN
+
+The HGM TNN model learns the response and its uncertainty for any individual topo-cluster not only from the feature set of this cluster, but also considers the relations to other clusters in the training sample. This means its learning is not limited to a _local_ gradient minimization, rather it learns from _global_ gradients as well. The influence (contribution) of other clusters on the global gradients is controlled by an attention mechanism. This principally introduces an ability to extrapolate beyond the space of feature sets populated by the training sample. Figure [2](#hgm_tnn_schema) shows a schematic of this model.  
 
 <div class="row" style = "justify-content: center;">
 <img src="../assets/img/TransformerClusterML/ml-scheme_hgm_transformer.png" alt="ML Scheme HGM TNN">
 </div>
 <div class="caption" style="width: 70%; margin: 0 auto; ">
-HGM TNN model schematics. The model 
+<a name="hgm_tnn_schema"><b>Figure 2:</b></a> HGM TNN model schematics. This model learns not only from the features of individual topo-clusters, but considers feature space of the whole training sample during training.  
 </div></br>
 
 
