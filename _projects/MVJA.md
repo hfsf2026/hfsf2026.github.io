@@ -1,7 +1,7 @@
 ---
 title: Multi-Vertex Jet Association
 description: Simultaneously associates multiple jets with multiple reconstructed vertices, exploiting a shared event-level representation of tracks, jets, and vertices
-img: assets/img/hybridjets/hybrid-reclustering-scheme.png
+img: assets/img/MVJA/frontimg_mvja.png
 category: Pileup Mitigation
 importance: 1
 math: true

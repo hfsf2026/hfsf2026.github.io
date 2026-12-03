@@ -1,7 +1,7 @@
 ---
 title: Enhancing HGTD–Track Time Association with Transformers
 description: Improve the association of HGTD hits with reconstructed ITk tracks using transformers
-img: assets/img/hybridjets/hybrid-reclustering-scheme.png
+img: assets/img/HGTD/frontimg_hgtd.jpg
 category: Tracking & Timing
 importance: 1
 math: true
