@@ -17,6 +17,8 @@ project_categories:
   - Jet Reconstruction
   - Jet Definitions
   - Constituent Calibration
+  - Pileup Mitigation
+  - Tracking & Timing
   - HL-LHC
 
 # ---------------------------------------------------------------

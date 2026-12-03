@@ -2,7 +2,7 @@
 title: Calibration of Overlapping Jets at the HL-LHC
 description: Disentangle and correct overlapping in-time and out-of-time pileup jets
 img: assets/img/hybridjets/hybrid-reclustering-scheme.png
-category: Jet Definitions
+category: Jet Calibration
 importance: 1
 math: true
 ---
