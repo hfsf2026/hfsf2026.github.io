@@ -1,6 +1,6 @@
 ---
-title: Jet Hadronic Energy Reconstruction with Cells and Tracks
-description: Infer the jet energy without reconstructing individual particle constituents
+title: Transformer-Based Forward Jet Vertex Tagging
+description: Using transformers to probe more correlations for better fJVT
 img: assets/img/hybridjets/hybrid-reclustering-scheme.png
 category: Jet Reconstruction
 importance: 1
