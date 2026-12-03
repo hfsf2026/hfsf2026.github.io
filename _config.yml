@@ -16,6 +16,7 @@ url: ""
 project_categories:
   - Jet Reconstruction
   - Jet Definitions
+  - Jet Calibration
   - Constituent Calibration
   - Pileup Mitigation
   - Tracking & Timing
