@@ -41,7 +41,7 @@ This project will investigate whether these complementary sources of information
 
 
 <div class="row">
-<img src="{{ '/assets/img/overlapping/overlapping_HS_new.png' | relative_url }}" alt="Large-R track multiplicity">
+<img src="{{ '/assets/img/overlapping/overlapping_hs_new.png' | relative_url }}" alt="Large-R track multiplicity">
 <img src="{{ '/assets/img/overlapping/overlapping_HS.png' | relative_url }}" alt="Track-based large-R jet mass">
 </div>
 <div class="caption">Ratio of the reconstructed jet momentum to the hard scatter jet for conventional method (left) and  with the proposed method (right).</div>
