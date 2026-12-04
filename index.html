@@ -2,11 +2,24 @@
 layout: default
 title: projects
 description: A collection of projects in jet physics.
+intro: |
+  Welcome ! This page collects the projects proposed for the
+  **Hadronic Final State Forum 2026**. Each project has its own page
+  with a description, motivation, datasets to use and references.
+
+  Make sure to have access to either a SLAC account or UChicago ATLAS account to access the datasets. 
+  If you do not have access, please contact the project organizers.
 ---
 <header class="post-header">
   <h1 class="post-title">{{ page.title }}</h1>
   <p class="post-description">{{ page.description }}</p>
 </header>
+
+{% if page.intro %}
+<div class="intro">
+  {{ page.intro | markdownify }}
+</div>
+{% endif %}
 
 <div class="projects">
 {% for category in site.project_categories %}
