@@ -82,3 +82,31 @@ The performance will be evaluated as a function of:
 The performance will be compared to that of conventional single-vertex jet tagging algorithms and existing jet–vertex association methods.
 
 Particular emphasis will be placed on understanding the potential improvements in physics acceptance and determining the optimal number of hard-vertex candidates to retain in the event reconstruction.
+
+## Getting started
+
+The starter code for this project is in the repository **[hfsf2026/mvja](https://github.com/hfsf2026/mvja)**. It runs on SLAC S3DF in a shared software environment:
+
+```bash
+source /sdf/data/atlas/g/HFSWorkshop/setup.sh            # shared conda env: ROOT, uproot, awkward, mplhep, FastJet, PyTorch, ...
+bash /sdf/data/atlas/g/HFSWorkshop/install_kernel.sh     # once: Jupyter kernel "HFSF2026 (shared env)"
+git clone https://github.com/hfsf2026/mvja.git && cd mvja
+nbstripout --install                                     # once per clone: strips notebook outputs from commits
+```
+
+On [S3DF OnDemand](https://s3df.slac.stanford.edu/ondemand), start a Jupyter session with the Jupyter instance *Custom Conda Environment...* and the command `source /sdf/data/atlas/g/HFSWorkshop/setup.sh`; for a GPU, choose a SLURM partition with GPUs such as `ampere`.
+
+| Notebook | Content |
+|---|---|
+| [01_vertices_and_association](https://github.com/hfsf2026/mvja/blob/main/notebooks/01_vertices_and_association.ipynb) | How often PV0, the vertex with the largest Σ pT², is not the hard-scatter vertex; jet–vertex association matrices built from tracks and a first association baseline. |
+| [02_vertex_candidate_scorer](https://github.com/hfsf2026/mvja/blob/main/notebooks/02_vertex_candidate_scorer.ipynb) | A per-jet neural network that picks the hard-scatter vertex among the jet's vertex candidates (HL-LHC dijets), compared with PV0 and simple track-based rules. |
+
+**Data:** the VBF and ttbar SuperNtuple subsets (μ = 200) and the mc21 μ = 200 dijet foundation H5 files, in `/sdf/data/atlas/g/HFSWorkshop/data/superntuple/vbf/`, `/sdf/data/atlas/g/HFSWorkshop/data/superntuple/ttbar/` and `/sdf/data/atlas/g/HFSWorkshop/data/foundation_h5/mc21mu200/`. Formats, units and known pitfalls are described in [hfsf2026/datasets](https://github.com/hfsf2026/datasets).
+
+**Reference outputs:** executed copies of the notebooks, with all outputs, are on S3DF in `/sdf/data/atlas/g/HFSWorkshop/examples/mvja/` (open the `.ipynb` files in Jupyter or the `.html` files in a browser), and the figures are in `/sdf/data/atlas/g/HFSWorkshop/plots/mvja/` (ATLAS internal: please keep them on S3DF).
+
+**First steps:**
+
+- Keep the two leading vertex candidates and measure how many hard-scatter jets are recovered in events where PV0 is not the hard-scatter vertex, and how many pileup jets are associated with the second candidate.
+- Go from per-jet scoring to a joint, event-level association of all jets and vertices.
+- Extend the association to forward jets and VBF topologies, and add vertex timing.

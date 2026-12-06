@@ -64,7 +64,7 @@ where energy is spread across many soft, wide angle objects that a hard small-R 
 - $$\sqrt{s} = 14$$ TeV $$pp$$ collisions with full ATLAS detector simulation and pileup overlay reweighted to HL-LHC conditions.
 - *MC Samples :* Pythia 8 multijet samples 
 - *If time permits :* we will use a sample of $$W$$ jets from $$W' \to WZ \to qqqq$$ with $$m_{W'} = 2$$ TeV, reweighted to a flat $$p_T$$ spectrum.
-- You can find the samples here : *TBD*
+- *Samples:* the starter notebooks use the $$t\bar{t}$$ SuperNtuple subset on S3DF (see *Getting started* below); the multijet and $$W'$$ samples are not available yet.
 
 ## First results
 
@@ -91,3 +91,32 @@ First look at this method showed promising results.
 
 - Talk on event-level jet definitions for non-conventional searches: [Indico](https://indico.cern.ch/event/1214001/contributions/5159187/attachments/2556618/4410220/291122evJetDef.pdf)
 - ATLAS PUB Note draft: *Hybrid jet reclustering: a new approach to build jets* (internal, in preparation)
+
+## Getting started
+
+The starter code for this project is in the repository **[hfsf2026/hybridjets](https://github.com/hfsf2026/hybridjets)**. It runs on SLAC S3DF in a shared software environment:
+
+```bash
+source /sdf/data/atlas/g/HFSWorkshop/setup.sh            # shared conda env: ROOT, uproot, awkward, mplhep, FastJet, PyTorch, ...
+bash /sdf/data/atlas/g/HFSWorkshop/install_kernel.sh     # once: Jupyter kernel "HFSF2026 (shared env)"
+git clone https://github.com/hfsf2026/hybridjets.git && cd hybridjets
+nbstripout --install                                     # once per clone: strips notebook outputs from commits
+```
+
+On [S3DF OnDemand](https://s3df.slac.stanford.edu/ondemand), start a Jupyter session with the Jupyter instance *Custom Conda Environment...* and the command `source /sdf/data/atlas/g/HFSWorkshop/setup.sh`; for a GPU, choose a SLURM partition with GPUs such as `ampere`.
+
+| Notebook | Content |
+|---|---|
+| [01_hybrid_reclustering](https://github.com/hfsf2026/hybridjets/blob/main/notebooks/01_hybrid_reclustering.ipynb) | Recluster R = 0.4 EMTopo jets into R = 1.0 jets with FastJet, select PV-compatible tracks, and compare standard and hybrid track multiplicity and track mass. |
+| [02_substructure_and_truth](https://github.com/hfsf2026/hybridjets/blob/main/notebooks/02_substructure_and_truth.ipynb) | Comparison with reclustered truth jets, pileup content of the track sets estimated from a Δz sideband, track-based N-subjettiness, and a proxy top-tagging ROC curve (circular by construction, to be replaced once signal and multijet samples are available). |
+
+**Data:** the ttbar SuperNtuple subset (μ = 200) with small-R jets, tracks, vertices and truth jets, in `/sdf/data/atlas/g/HFSWorkshop/data/superntuple/ttbar/`. Formats, units and known pitfalls are described in [hfsf2026/datasets](https://github.com/hfsf2026/datasets).
+
+**Reference outputs:** executed copies of the notebooks, with all outputs, are on S3DF in `/sdf/data/atlas/g/HFSWorkshop/examples/hybridjets/` (open the `.ipynb` files in Jupyter or the `.html` files in a browser), and the figures are in `/sdf/data/atlas/g/HFSWorkshop/plots/hybridjets/` (ATLAS internal: please keep them on S3DF).
+
+**First steps:**
+
+- Reproduce the standard versus hybrid comparisons.
+- Add substructure observables: track-assisted mass and energy correlation functions such as D2.
+- Tune the PV-compatibility selection and follow the pileup content of the hybrid-only tracks with the Δz sideband estimate.
+- Replace the proxy ROC curve by ROC curves for W and top tagging once the W′/Z′ signal and multijet samples are available.

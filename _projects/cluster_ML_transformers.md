@@ -73,4 +73,13 @@ $$
 
 Here $\mathcal{R}\_{\text{clus}}^{\text{ML}}$ is the response learned for a given topo-cluster from its feature set, and $\mathcal{R}\_{\text{clus}}^{\text{EM}} = E\_{\text{clus}}^{\text{EM}}/E\_{\text{clus}}^{\text{dep}}$ is the _calibration target_, that is the simulated response of the cluster at electromagnetic (EM) scale, with $E_{\text{clus}}^{\text{EM}}$ being the signal at that scale (including pile-up) and $E_{\text{clus}}^{\text{dep}}$ the energy deposited by particles emerging from the hard scatter interaction and deposited into this cluster. 
 
+## Getting started: warm-up on S3DF
 
+The data and the HGM toolkit for this project are provided by the project organizers (see *Code* and *Data* above). As a warm-up on SLAC S3DF, the [hfsf2026/datasets](https://github.com/hfsf2026/datasets) repository contains the notebook [03_topoclusters_h5](https://github.com/hfsf2026/datasets/blob/main/notebooks/03_topoclusters_h5.ipynb). It explores the topo-cluster moments and the stored LCW and ML calibrations in Run 3 (mc23a) dijet events, and trains a toy three-component Gaussian-mixture (HGM-style) network. Its target is the logarithm of the standard LCW calibration factor, `log(calE/rawE)`, not the deposited-energy target of this project. An executed copy with all outputs is on S3DF in `/sdf/data/atlas/g/HFSWorkshop/examples/datasets/` (ATLAS internal: please keep it on S3DF).
+
+```bash
+source /sdf/data/atlas/g/HFSWorkshop/setup.sh            # shared conda env: ROOT, uproot, h5py, PyTorch, ...
+bash /sdf/data/atlas/g/HFSWorkshop/install_kernel.sh     # once: Jupyter kernel "HFSF2026 (shared env)"
+git clone https://github.com/hfsf2026/datasets.git && cd datasets
+nbstripout --install                                     # once per clone: strips notebook outputs from commits
+```

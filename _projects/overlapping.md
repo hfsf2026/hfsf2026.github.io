@@ -74,3 +74,31 @@ The performance will be evaluated as a function of:
 The performance will be compared to that of standard ATLAS jet calibration and pileup correction algorithms.
 
 Particular emphasis will be placed on understanding the limits of our ability to disentangle overlapping hadronic activity and identifying the detector information that provides the greatest discrimination power.
+
+## Getting started
+
+The starter code for this project is in the repository **[hfsf2026/overlapping](https://github.com/hfsf2026/overlapping)**. It runs on SLAC S3DF in a shared software environment:
+
+```bash
+source /sdf/data/atlas/g/HFSWorkshop/setup.sh            # shared conda env: ROOT, uproot, awkward, mplhep, FastJet, PyTorch, ...
+bash /sdf/data/atlas/g/HFSWorkshop/install_kernel.sh     # once: Jupyter kernel "HFSF2026 (shared env)"
+git clone https://github.com/hfsf2026/overlapping.git && cd overlapping
+nbstripout --install                                     # once per clone: strips notebook outputs from commits
+```
+
+On [S3DF OnDemand](https://s3df.slac.stanford.edu/ondemand), start a Jupyter session with the Jupyter instance *Custom Conda Environment...* and the command `source /sdf/data/atlas/g/HFSWorkshop/setup.sh`; for a GPU, choose a SLURM partition with GPUs such as `ampere`.
+
+| Notebook | Content |
+|---|---|
+| [01_overlap_categories](https://github.com/hfsf2026/overlapping/blob/main/notebooks/01_overlap_categories.ipynb) | Classify hard-scatter jets by the nearest in-time and out-of-time pileup truth jets, and look at the response, cell timing and track–vertex signatures. |
+| [02_baseline_correction](https://github.com/hfsf2026/overlapping/blob/main/notebooks/02_baseline_correction.ipynb) | A regression of the jet pT (BDT and an optional MLP) from jet-level, timing and vertex features on HL-LHC dijets, compared with the standard calibration per overlap category. |
+
+**Data:** the ttbar SuperNtuple subset (μ = 200) and the mc21 μ = 200 dijet foundation H5 files, in `/sdf/data/atlas/g/HFSWorkshop/data/superntuple/ttbar/` and `/sdf/data/atlas/g/HFSWorkshop/data/foundation_h5/mc21mu200/`. Formats, units and known pitfalls are described in [hfsf2026/datasets](https://github.com/hfsf2026/datasets).
+
+**Reference outputs:** executed copies of the notebooks, with all outputs, are on S3DF in `/sdf/data/atlas/g/HFSWorkshop/examples/overlapping/` (open the `.ipynb` files in Jupyter or the `.html` files in a browser), and the figures are in `/sdf/data/atlas/g/HFSWorkshop/plots/overlapping/` (ATLAS internal: please keep them on S3DF).
+
+**First steps:**
+
+- Study the response tails versus the overlap ΔR and transverse-momentum ratio.
+- Add constituent-level inputs (clusters with time, tracks with vertex information) to the correction.
+- Treat in-time and out-of-time overlaps separately and compare with the standard calibration.
