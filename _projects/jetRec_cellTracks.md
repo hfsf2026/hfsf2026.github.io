@@ -69,3 +69,32 @@ The objective is not only to establish whether the proposed approach improves je
 ## Reference
 
 - HCW2026 contribution [Indico](https://indico.cern.ch/event/1665288/contributions/7214848/)
+
+## Getting started
+
+The starter code for this project is in the repository **[hfsf2026/jetrec](https://github.com/hfsf2026/jetrec)**. It runs on SLAC S3DF in a shared software environment:
+
+```bash
+source /sdf/data/atlas/g/HFSWorkshop/setup.sh            # shared conda env: ROOT, uproot, awkward, mplhep, FastJet, PyTorch, ...
+bash /sdf/data/atlas/g/HFSWorkshop/install_kernel.sh     # once: Jupyter kernel "HFSF2026 (shared env)"
+git clone https://github.com/hfsf2026/jetrec.git && cd jetrec
+nbstripout --install                                     # once per clone: strips notebook outputs from commits
+```
+
+On [S3DF OnDemand](https://s3df.slac.stanford.edu/ondemand), start a Jupyter session with the Jupyter instance *Custom Conda Environment...* and the command `source /sdf/data/atlas/g/HFSWorkshop/setup.sh`; for a GPU, choose a SLURM partition with GPUs such as `ampere`.
+
+| Notebook | Content |
+|---|---|
+| [01_jets_cells_tracks](https://github.com/hfsf2026/jetrec/blob/main/notebooks/01_jets_cells_tracks.ipynb) | Response and resolution of PFlow and EMTopo jets with respect to truth jets; calorimeter cells and PV-compatible tracks inside jets; an event display. |
+| [02_baseline_energy_regression](https://github.com/hfsf2026/jetrec/blob/main/notebooks/02_baseline_energy_regression.ipynb) | Regression of the jet energy from cell and track summaries (BDT and MLP, optional DeepSets over cells and tracks), compared with PFlow and EMTopo jets. |
+
+**Data:** the ttbar SuperNtuple subset (μ = 200) with calorimeter cells, tracks, vertices and truth jets, in `/sdf/data/atlas/g/HFSWorkshop/data/superntuple/ttbar/`. Formats, units and known pitfalls are described in [hfsf2026/datasets](https://github.com/hfsf2026/datasets).
+
+**Reference outputs:** executed copies of the notebooks, with all outputs, are on S3DF in `/sdf/data/atlas/g/HFSWorkshop/examples/jetrec/` (open the `.ipynb` files in Jupyter or the `.html` files in a browser), and the figures are in `/sdf/data/atlas/g/HFSWorkshop/plots/jetrec/` (ATLAS internal: please keep them on S3DF).
+
+**First steps:**
+
+- Run both notebooks and compare with the executed examples.
+- Replace the summary features by the full sets of cells and tracks (switch on the DeepSets section, then try attention).
+- Find where the gain comes from: response versus charged and electromagnetic fractions, η and pileup.
+- Go beyond ΔR = 0.4 cones, towards an event-level formulation.
