@@ -74,12 +74,19 @@ $$
 \Delta_{\mathcal{R}} = \frac{\mathcal{R}_{\text{clus}}^{\text{ML}}}{\mathcal{R}_{\text{clus}}^{\text{EM}}} - 1
 $$
 
-and the (deviation from) _signal linearity_ $\Delta\_{E}$ measured by
+and the _deviation from signal linearity_ $\Delta\_{E}$ measured by
 
 $$
-\Delta_{E} = \frac{E_{\text{clus}}^{\text{ML}}}{E_{\text{clus}}^{\text{dep}}} - 1\;.
+\Delta_{E} = \frac{E_{\text{clus}}^{\text{ML}}}{E_{\text{clus}}^{\text{dep}}} - 1 .
 $$
 
 Here $\mathcal{R}\_{\text{clus}}^{\text{ML}}$ is the response learned for a given topo-cluster from its feature set, and $\mathcal{R}\_{\text{clus}}^{\text{EM}} = E\_{\text{clus}}^{\text{EM}}/E\_{\text{clus}}^{\text{dep}}$ is the _calibration target_, that is the simulated response of the cluster at electromagnetic (EM) scale, with $E_{\text{clus}}^{\text{EM}}$ being the signal at that scale (including pile-up) and $E_{\text{clus}}^{\text{dep}}$ the energy deposited by particles emerging from the hard scatter interaction and deposited into this cluster. 
+
+For the predicted uncertainties, a simple cluster-by-cluster comparison between the one from the HGM DNN ($\sigma\_{\text{clus}}^{\text{HGM}}$) and the one from the TNN ($\sigma\_{\text{clus}}^{\text{TNN}}$) is sufficient for now. This comparison ideally comprises the inclusive evaluation of $\sigma\_{\text{clus}}^{\text{TNN}}$ versus $\sigma\_{\text{clus}}^{\text{HGM}}$ in a two-dimensional scatter plot as well as the evaluation of $\sigma\_{\text{clus}}^{\text{TNN}}/\sigma\_{\text{clus}}^{\text{HGM}}$ as a function of $E\_{\text{clus}}^{\text{truth}}$ and the individual features in $\mathcal{X}\_{\text{clus}}$, again in a two-dimensional scatter plot. Commonly, the measure of centrality extracted from these plots is the median of the distribution of the value on the $y$-axis in the bins of the quantity displayed of the $x$-axis.   
+
+### Producing results
+
+Most of the data preparation, training, inference and plotting code is already available in the code repository from the studies of the HGM DNN. It strongly suggested to only change the trained model to a TNN for starters.   
+
 
 
